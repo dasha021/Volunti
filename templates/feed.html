@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Живая лента{% endblock %}
+{% block content %}
+<h1>Живая лента</h1>
+{% if current_user.is_authenticated %}
+    <a href="{{ url_for('create_post') }}" class="btn btn-primary mb-3"><i class="bi bi-plus-circle"></i> Опубликовать отчёт</a>
+{% endif %}
+<div class="row">
+    {% for post in posts %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card">
+                {% if post.photo %}
+                    <img src="{{ url_for('static', filename='uploads/' + post.photo) }}" class="card-img-top" alt="Фото">
+                {% endif %}
+                <div class="card-body">
+                    <p class="card-text">{{ post.content }}</p>
+                    <p class="text-muted"><small>
+                        <a href="{{ url_for('user_profile', user_id=post.author.id) }}">{{ post.author.name or post.author.email }}</a>
+                        · {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        {% if post.task %}
+                            · Задача: <a href="{{ url_for('task_detail', task_id=post.task.id) }}">{{ post.task.title }}</a>
+                        {% endif %}
+                    </small></p>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p>Пока нет публикаций.</p>
+    {% endfor %}
+</div>
+{% endblock %}

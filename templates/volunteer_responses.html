@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Мои отклики{% endblock %}
+{% block content %}
+<h1 class="mb-4">Мои отклики</h1>
+{% if responses %}
+    <div class="row">
+        {% for resp in responses %}
+            <div class="col-12 mb-3">
+                <div class="card flex-md-row p-3 align-items-center">
+                    <div class="me-3">
+                        <i class="bi bi-clipboard-check fs-3 text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h5 class="mb-1">{{ resp.task.title }}</h5>
+                        <p class="mb-0 text-muted">
+                            <a href="{{ url_for('user_profile', user_id=resp.task.author.id) }}">{{ resp.task.author.org_name or 'Организатор' }}</a>
+                            · {{ resp.task.date.strftime('%d.%m.%Y') }}
+                            · {{ resp.task.hours }} ч.
+                        </p>
+                        {% if resp.status == 'completed' and resp.verified_at %}
+                            <p class="mb-0"><small class="text-success"><i class="bi bi-patch-check"></i> Верифицировано {{ resp.verified_at.strftime('%d.%m.%Y в %H:%M') }}</small></p>
+                        {% endif %}
+                    </div>
+                    <div class="ms-auto d-flex align-items-center">
+                        <span class="badge bg-{{ 'warning' if resp.status == 'pending' else 'success' if resp.status == 'accepted' else 'danger' if resp.status == 'rejected' else 'primary' }} me-3">
+                            {% if resp.status == 'pending' %}На рассмотрении
+                            {% elif resp.status == 'accepted' %}Принята
+                            {% elif resp.status == 'rejected' %}Отклонена
+                            {% elif resp.status == 'completed' %}Выполнена
+                            {% endif %}
+                        </span>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="dropdown">
+                                <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{{ url_for('task_detail', task_id=resp.task.id) }}"><i class="bi bi-eye"></i> Подробнее</a></li>
+                                {% if resp.status == 'pending' %}
+                                    <li>
+                                        <form method="POST" action="{{ url_for('cancel_response', response_id=resp.id) }}">
+                                            <button type="submit" class="dropdown-item text-danger" onclick="return confirm('Отменить отклик?')"><i class="bi bi-x-circle"></i> Отменить</button>
+                                        </form>
+                                    </li>
+                                {% elif resp.status == 'completed' %}
+                                    <li><a class="dropdown-item" href="{{ url_for('leave_review', response_id=resp.id) }}"><i class="bi bi-star"></i> Оставить отзыв</a></li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">Нет откликов. Найдите задачи на <a href="{{ url_for('index') }}">главной</a>.</div>
+{% endif %}
+{% endblock %}

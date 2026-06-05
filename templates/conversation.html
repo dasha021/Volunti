@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Чат с {{ other_user.name or other_user.org_name or other_user.email }}{% endblock %}
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header d-flex align-items-center">
+        <i class="bi bi-person-circle fs-4 me-2"></i>
+        <span>{{ other_user.name or other_user.org_name or other_user.email }}</span>
+    </div>
+    <div class="chat-messages" id="chat-box">
+        {% for msg in messages %}
+            <div class="chat-bubble {% if msg.sender_id == current_user.id %}sent{% else %}received{% endif %}">
+                {% if msg.sender_id != current_user.id %}
+                    <div class="chat-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+                {% endif %}
+                <div class="message-wrapper">
+                    <div class="chat-content">{{ msg.content }}</div>
+                    <div class="chat-time">{{ msg.created_at.strftime('%H:%M') }}</div>
+                </div>
+                {% if msg.sender_id == current_user.id %}
+                    <div class="chat-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="text-center text-muted py-5">Нет сообщений. Начните диалог.</div>
+        {% endfor %}
+    </div>
+    <form method="POST" class="chat-input-area" id="msg-form">
+        <div class="input-group">
+            <input type="text" name="content" class="form-control" placeholder="Введите сообщение..." autocomplete="off" required>
+            <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Отправить</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Прокрутка вниз при загрузке
+    (function() {
+        var box = document.getElementById('chat-box');
+        box.scrollTop = box.scrollHeight;
+    })();
+    // Автообновление каждые 3 секунды
+    setInterval(function() {
+        fetch(window.location.href)
+            .then(response => response.text())
+            .then(html => {
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(html, 'text/html');
+                var newBox = doc.getElementById('chat-box');
+                if (newBox) {
+                    document.getElementById('chat-box').innerHTML = newBox.innerHTML;
+                    document.getElementById('chat-box').scrollTop = document.getElementById('chat-box').scrollHeight;
+                }
+            });
+    }, 3000);
+</script>
+{% endblock %}

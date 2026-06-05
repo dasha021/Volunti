@@ -1,0 +1,40 @@
+<div class="col-md-6 col-lg-4 mb-4">
+  <div class="card task-card h-100">
+    <div class="card-body">
+      <h5 class="card-title">{{ task.title }}</h5>
+      <p class="card-text text-muted">{{ task.description|truncate(100) }}</p>
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <span class="badge bg-light text-dark"><i class="bi bi-calendar"></i> {{ task.date.strftime('%d.%m.%Y') }}</span>
+        <span class="badge bg-light text-dark"><i class="bi bi-geo-alt"></i> {{ task.location }}</span>
+        <span class="badge bg-light text-dark"><i class="bi bi-people"></i> {{ task.volunteers_needed }}</span>
+      </div>
+      {% if task.predicted_volunteers is not none %}
+      <p class="mb-1"><i class="bi bi-graph-up"></i> Прогноз: {{ task.predicted_volunteers }} чел.
+        {% if task.risk_level == 'low' %}
+          <span class="badge bg-success">Низкий риск</span>
+        {% elif task.risk_level == 'medium' %}
+          <span class="badge bg-warning text-dark">Средний риск</span>
+        {% elif task.risk_level == 'high' %}
+          <span class="badge bg-danger">Высокий риск</span>
+        {% endif %}
+      </p>
+      {% endif %}
+      <a href="{{ url_for('task_detail', task_id=task.id) }}" class="btn btn-outline-primary btn-sm">Подробнее</a>
+      {% if current_user.is_authenticated and current_user.role == 'volunteer' %}
+        <div id="respond-{{ task.id }}" class="mt-2">
+          {% set resp = task.responses|selectattr('volunteer_id', 'eq', current_user.id)|first %}
+          {% if resp %}
+            <span class="badge bg-{{ 'warning' if resp.status == 'pending' else 'success' }}">{{ resp.status }}</span>
+          {% else %}
+            <button class="btn btn-success btn-sm"
+                    hx-post="{{ url_for('respond', task_id=task.id) }}"
+                    hx-target="#respond-{{ task.id }}"
+                    hx-swap="outerHTML">
+              <i class="bi bi-hand-thumbs-up"></i> Откликнуться
+            </button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

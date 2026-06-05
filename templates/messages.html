@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Сообщения{% endblock %}
+{% block content %}
+<h1>Мои сообщения</h1>
+{% if users %}
+    <div class="list-group">
+        {% for u in users %}
+            <a href="{{ url_for('conversation', user_id=u.id) }}" class="list-group-item list-group-item-action d-flex align-items-center">
+                <i class="bi bi-person-circle fs-2 me-3 text-primary"></i>
+                <div class="flex-grow-1">
+                    <strong>{{ u.name or u.org_name or u.email }}</strong>
+                    <br><small class="text-muted">
+                        {% if u.role == 'volunteer' %}Волонтёр
+                        {% elif u.role == 'nko' %}НКО
+                        {% else %}Администратор{% endif %}
+                    </small>
+                </div>
+                <i class="bi bi-chevron-right text-muted"></i>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">Нет активных диалогов.</div>
+{% endif %}
+{% endblock %}

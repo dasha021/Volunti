@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-person-circle profile-avatar"></i>
+                <h2 class="mt-2">{{ user.name or user.org_name or user.email }}</h2>
+                <p class="text-muted">{{ user.email }}</p>
+                <span class="badge bg-primary">
+                    {% if user.role == 'volunteer' %}Волонтёр
+                    {% elif user.role == 'nko' %}НКО
+                    {% else %}Администратор{% endif %}
+                </span>
+                <hr>
+                {% if user.role == 'volunteer' %}
+                    <p><strong>Уровень:</strong> {{ user.level }} ({{ user.xp }} XP)</p>
+                    <p><strong>Часы волонтёрства:</strong> {{ total_hours }} ч.</p>
+                    {% if verified_hours > 0 %}
+                        <p class="text-success"><i class="bi bi-patch-check"></i> Верифицировано: {{ verified_hours }} ч.</p>
+                    {% endif %}
+                    <p><strong>Город:</strong> {{ user.city or '—' }}</p>
+                    <p><strong>Телефон:</strong> {{ user.phone or '—' }}</p>
+                    <p><strong>Интересы:</strong> {{ user.interests or 'не указаны' }}</p>
+                    <p><strong>Навыки:</strong> {{ user.skills or 'не указаны' }}</p>
+                    {% if user.badges %}
+                        <p><strong>Значки:</strong>
+                        {% for badge in user.badges %}
+                            <i class="bi {{ badge.icon }} fs-4 text-warning" title="{{ badge.description }}"></i> {{ badge.name }}
+                        {% endfor %}
+                        </p>
+                    {% endif %}
+                    <a href="{{ url_for('portfolio_pdf') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-file-earmark-pdf"></i> Скачать портфолио</a>
+                {% elif user.role == 'nko' %}
+                    <p><strong>Организация:</strong> {{ user.org_name or '—' }}</p>
+                    <p>{{ user.org_description or 'Нет описания' }}</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                        <a href="{{ url_for('create_task') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Новая задача</a>
+                        <a href="{{ url_for('my_responses') }}" class="btn btn-info text-white"><i class="bi bi-people"></i> Заявки</a>
+                    </div>
+                {% endif %}
+                <a href="{{ url_for('edit_profile') }}" class="btn btn-outline-primary mt-3"><i class="bi bi-pencil"></i> Редактировать</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control") }}
+        {% for error in form.email.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+    <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control") }}
+        {% for error in form.password.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+    <div class="mb-3">
+        {{ form.confirm_password.label(class="form-label") }}
+        {{ form.confirm_password(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.role.label(class="form-label") }}
+        {{ form.role(class="form-select") }}
+    </div>
+    <!-- Поля, отображаемые в зависимости от роли (упрощённо, можно доработать JS) -->
+    <div id="volunteer-fields" style="display: none;">
+        <div class="mb-3">
+            {{ form.name.label(class="form-label") }}
+            {{ form.name(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.phone.label(class="form-label") }}
+            {{ form.phone(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.city.label(class="form-label") }}
+            {{ form.city(class="form-control") }}
+        </div>
+    </div>
+    <div id="nko-fields" style="display: none;">
+        <div class="mb-3">
+            {{ form.org_name.label(class="form-label") }}
+            {{ form.org_name(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.org_description.label(class="form-label") }}
+            {{ form.org_description(class="form-control", rows=3) }}
+        </div>
+    </div>
+    {{ form.submit(class="btn btn-primary") }}
+</form>
+<script>
+    const roleSelect = document.getElementById('role');
+    const volunteerDiv = document.getElementById('volunteer-fields');
+    const nkoDiv = document.getElementById('nko-fields');
+
+    function toggleFields() {
+        if (roleSelect.value === 'volunteer') {
+            volunteerDiv.style.display = 'block';
+            nkoDiv.style.display = 'none';
+        } else {
+            volunteerDiv.style.display = 'none';
+            nkoDiv.style.display = 'block';
+        }
+    }
+    roleSelect.addEventListener('change', toggleFields);
+    toggleFields(); // при загрузке
+</script>
+{% endblock %}

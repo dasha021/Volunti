@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<h1>Пользователи</h1>
+<table class="table">
+    <thead>
+        <tr><th>ID</th><th>Email</th><th>Роль</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+                {% if user.role == 'volunteer' %}Волонтёр
+                {% elif user.role == 'nko' %}НКО
+                {% else %}Админ{% endif %}
+            </td>
+            <td>
+                <form method="POST" action="{{ url_for('block_user', user_id=user.id) }}" style="display:inline;">
+                    <button class="btn btn-sm btn-warning">Заблокировать</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

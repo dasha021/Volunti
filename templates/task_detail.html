@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-info-circle"></i> Детали задачи</span>
+                <span class="badge bg-{{ 'success' if task.status == 'open' else 'secondary' }}">
+                    {% if task.status == 'open' %}Открыта{% else %}Завершена{% endif %}
+                </span>
+            </div>
+            <div class="card-body">
+                <h2>{{ task.title }}</h2>
+                <p class="text-muted">
+                    Организатор: <a href="{{ url_for('user_profile', user_id=task.author.id) }}">{{ task.author.org_name or task.author.email }}</a>
+                </p>
+                <hr>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><i class="bi bi-calendar"></i> <strong>Дата:</strong> {{ task.date.strftime('%d.%m.%Y') }}</p>
+                        <p><i class="bi bi-geo-alt"></i> <strong>Место:</strong> {{ task.location }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><i class="bi bi-people"></i> <strong>Нужно волонтёров:</strong> {{ task.volunteers_needed }} (занято {{ accepted_count }})</p>
+                        <p><i class="bi bi-clock"></i> <strong>Часы:</strong> {{ task.hours }} ч.</p>
+                    </div>
+                </div>
+                <p>{{ task.description }}</p>
+
+                {% if current_user.is_authenticated %}
+                    {% if current_user.role == 'volunteer' %}
+                        <div id="respond-area" class="mt-3">
+                            {% if user_response %}
+                                {% if user_response.status == 'pending' %}
+                                    <span class="badge bg-warning text-dark p-2">Ожидает подтверждения</span>
+                                {% elif user_response.status == 'accepted' %}
+                                    <span class="badge bg-success p-2">Ваша заявка принята!</span>
+                                {% elif user_response.status == 'rejected' %}
+                                    <span class="badge bg-danger p-2">Заявка отклонена</span>
+                                {% elif user_response.status == 'completed' %}
+                                    <span class="badge bg-primary p-2">Задача выполнена</span>
+                                {% endif %}
+                            {% else %}
+                                {% if task.status == 'open' %}
+                                    <button class="btn btn-success"
+                                            hx-post="{{ url_for('respond', task_id=task.id) }}"
+                                            hx-target="#respond-area"
+                                            hx-swap="outerHTML">
+                                        <i class="bi bi-hand-thumbs-up"></i> Откликнуться
+                                    </button>
+                                {% endif %}
+                            {% endif %}
+                            <a href="{{ url_for('conversation', user_id=task.author.id) }}" class="btn btn-outline-secondary ms-2">
+                                <i class="bi bi-chat-dots"></i> Написать организатору
+                            </a>
+                        </div>
+                    {% elif current_user.role == 'nko' and current_user.id == task.user_id and task.status == 'open' %}
+                        <form method="POST" action="{{ url_for('complete_task', task_id=task.id) }}" class="mt-3">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Завершить задачу? Всем принятым волонтёрам начислятся часы.')">
+                                <i class="bi bi-check2-circle"></i> Завершить задачу
+                            </button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if current_user.role == 'nко' and current_user.id == task.user_id %}
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-list-ul"></i> Отклики ({{ task.responses|length }})
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for resp in task.responses %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <a href="{{ url_for('user_profile', user_id=resp.volunteer.id) }}">{{ resp.volunteer.name or 'Волонтёр' }}</a>
+                                <br><small class="text-muted">{{ resp.volunteer.city or '' }}</small>
+                            </div>
+                            <span class="badge bg-{{ 'warning' if resp.status == 'pending' else 'success' if resp.status == 'accepted' else 'danger' if resp.status == 'rejected' else 'primary' }}">
+                                {% if resp.status == 'pending' %}Ожидает
+                                {% elif resp.status == 'accepted' %}Принята
+                                {% elif resp.status == 'rejected' %}Отклонена
+                                {% elif resp.status == 'completed' %}Выполнена
+                                {% endif %}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

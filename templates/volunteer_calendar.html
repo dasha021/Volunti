@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Календарь задач{% endblock %}
+{% block content %}
+<h1>Мой календарь задач</h1>
+<p class="text-muted">Задачи, в которых вы участвуете (принятые заявки)</p>
+
+{% if grouped_tasks %}
+    {% for month in months_order %}
+        <h3 class="mt-4">{{ month }}</h3>
+        <div class="list-group">
+            {% for task in grouped_tasks[month] %}
+                <a href="{{ url_for('task_detail', task_id=task.id) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ task.title }}</strong>
+                        <br><small class="text-muted">{{ task.location }} · <a href="{{ url_for('user_profile', user_id=task.author.id) }}">{{ task.author.org_name or task.author.email }}</a></small>
+                    </div>
+                    <span class="badge bg-primary rounded-pill">{{ task.date.strftime('%d.%m.%Y') }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">У вас пока нет активных задач. Откликнитесь на задачи на <a href="{{ url_for('index') }}" class="alert-link">главной странице</a>.</div>
+{% endif %}
+{% endblock %}

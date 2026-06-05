@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Редактирование профиля{% endblock %}
+{% block content %}
+<h1>Редактирование профиля</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {% if user.role == 'volunteer' %}
+        <div class="mb-3">
+            {{ form.name.label(class="form-label") }}
+            {{ form.name(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.phone.label(class="form-label") }}
+            {{ form.phone(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.city.label(class="form-label") }}
+            {{ form.city(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.interests.label(class="form-label") }}
+            {{ form.interests(class="form-control", placeholder="Например: дети, экология, животные") }}
+            <small class="text-muted">Введите ключевые слова через запятую</small>
+        </div>
+        <div class="mb-3">
+            {{ form.skills.label(class="form-label") }}
+            {{ form.skills(class="form-control", placeholder="Например: фотограф, водитель, юрист") }}
+            <small class="text-muted">Ваши профессиональные навыки</small>
+        </div>
+    {% elif user.role == 'nko' %}
+        <div class="mb-3">
+            {{ form.org_name.label(class="form-label") }}
+            {{ form.org_name(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.org_description.label(class="form-label") }}
+            {{ form.org_description(class="form-control", rows=4) }}
+        </div>
+    {% endif %}
+    {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

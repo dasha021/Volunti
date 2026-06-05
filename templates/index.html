@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Главная — Доступные задачи{% endblock %}
+{% block content %}
+
+<!-- Строка поиска -->
+<div class="row mb-3">
+  <div class="col-md-8 col-lg-6 mx-auto">
+    <form method="get" action="{{ url_for('index') }}" id="search-form">
+      <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Поиск по названию, организации, навыкам…"
+               value="{{ search_query or '' }}" aria-label="Поиск задач">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Поиск</button>
+        <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel">
+          <i class="bi bi-funnel"></i> Фильтры
+        </button>
+        {% if search_query or city_filter or tags_filter or date_from or date_to or skills_filter %}
+          <a href="{{ url_for('index') }}" class="btn btn-outline-danger"><i class="bi bi-x-circle"></i> Сбросить</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Панель фильтров -->
+<div class="collapse mb-4" id="filterPanel">
+  <div class="card card-body">
+    <form method="get" action="{{ url_for('index') }}">
+      <!-- Сохраняем поисковый запрос, если есть -->
+      {% if search_query %}<input type="hidden" name="q" value="{{ search_query }}">{% endif %}
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Город</label>
+          <input type="text" name="city" class="form-control" value="{{ city_filter or '' }}" placeholder="Любой город">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Категория (тег)</label>
+          <input type="text" name="tags" class="form-control" value="{{ tags_filter or '' }}" placeholder="Например, экология">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Навыки</label>
+          <input type="text" name="skills" class="form-control" value="{{ skills_filter or '' }}" placeholder="Например, водитель">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Сортировка</label>
+          <select name="sort_by" class="form-select">
+            <option value="date_asc" {% if sort_by == 'date_asc' %}selected{% endif %}>Дата: сначала ближайшие</option>
+            <option value="date_desc" {% if sort_by == 'date_desc' %}selected{% endif %}>Дата: сначала поздние</option>
+            <option value="volunteers_asc" {% if sort_by == 'volunteers_asc' %}selected{% endif %}>Мест: по возрастанию</option>
+            <option value="volunteers_desc" {% if sort_by == 'volunteers_desc' %}selected{% endif %}>Мест: по убыванию</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-3 mt-2">
+        <div class="col-md-3">
+          <label class="form-label">Дата с</label>
+          <input type="date" name="date_from" class="form-control" value="{{ date_from or '' }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Дата по</label>
+          <input type="date" name="date_to" class="form-control" value="{{ date_to or '' }}">
+        </div>
+        <div class="col-md-6 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> Применить</button>
+          <a href="{{ url_for('index') }}" class="btn btn-outline-secondary ms-2">Сбросить все</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Список задач -->
+{% if show_recommended %}
+  {% if recommended_skills %}
+    <h2><i class="bi bi-tools"></i> Задачи по вашим навыкам</h2>
+    <div class="row">
+      {% for task in recommended_skills %}
+        {% include 'fragments/task_cards.html' %}
+      {% endfor %}
+    </div>
+    <hr>
+  {% endif %}
+  {% if recommended_interests %}
+    <h2><i class="bi bi-lightbulb"></i> Рекомендованные задачи</h2>
+    <div class="row">
+      {% for task in recommended_interests %}
+        {% include 'fragments/task_cards.html' %}
+      {% endfor %}
+    </div>
+    <hr>
+  {% endif %}
+  <h2>Все задачи</h2>
+  <div class="row">
+    {% for task in other %}
+      {% include 'fragments/task_cards.html' %}
+    {% endfor %}
+  </div>
+{% else %}
+  {% if search_query %}
+    <h2>Результаты поиска по запросу «{{ search_query }}»</h2>
+  {% else %}
+    <h1>Доступные задачи</h1>
+  {% endif %}
+  {% if tasks %}
+    <div class="row">
+      {% for task in tasks %}
+        {% include 'fragments/task_cards.html' %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">По вашему запросу ничего не найдено.</div>
+  {% endif %}
+{% endif %}
+
+{% endblock %}

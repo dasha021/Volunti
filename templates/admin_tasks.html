@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Управление задачами{% endblock %}
+{% block content %}
+<h1>Все задачи</h1>
+
+<!-- Кнопка обновления прогнозов -->
+<form method="POST" action="{{ url_for('admin_update_predictions') }}" class="mb-3" onsubmit="return confirm('Пересчитать прогнозы для всех открытых задач?');">
+  <button type="submit" class="btn btn-warning"><i class="bi bi-arrow-repeat"></i> Обновить все прогнозы</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr><th>ID</th><th>Название</th><th>Автор</th><th>Статус</th><th>Прогноз</th><th>Риск</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.title }}</td>
+            <td>{{ task.author.email }}</td>
+            <td>
+                {% if task.status == 'open' %}Открыта{% else %}Завершена{% endif %}
+            </td>
+            <td>{{ task.predicted_volunteers or '—' }}</td>
+            <td>
+                {% if task.risk_level == 'low' %}
+                    <span class="badge bg-success">Низкий</span>
+                {% elif task.risk_level == 'medium' %}
+                    <span class="badge bg-warning text-dark">Средний</span>
+                {% elif task.risk_level == 'high' %}
+                    <span class="badge bg-danger">Высокий</span>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>
+                <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}" style="display:inline;">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Удалить задачу?')">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

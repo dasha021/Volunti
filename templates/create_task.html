@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Создать задачу{% endblock %}
+{% block content %}
+<h1>Создать задачу</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.title.label(class="form-label") }}
+        {{ form.title(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control", rows=5) }}
+    </div>
+    <div class="mb-3">
+        {{ form.date.label(class="form-label") }}
+        {{ form.date(class="form-control", placeholder="ГГГГ-ММ-ДД") }}
+    </div>
+    <div class="mb-3">
+        {{ form.location.label(class="form-label") }}
+        {{ form.location(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.volunteers_needed.label(class="form-label") }}
+        {{ form.volunteers_needed(class="form-control", type="number", min=1) }}
+    </div>
+    <div class="mb-3">
+        {{ form.hours.label(class="form-label") }}
+        {{ form.hours(class="form-control", type="number", min=1) }}
+    </div>
+    <div class="mb-3">
+        {{ form.tags.label(class="form-label") }}
+        {{ form.tags(class="form-control", placeholder="Например: дети, экология, спорт") }}
+        <small class="text-muted">Поможет волонтёрам найти вашу задачу</small>
+    </div>
+    <div class="mb-3">
+        {{ form.required_skills.label(class="form-label") }}
+        {{ form.required_skills(class="form-control", placeholder="Например: фотограф, водитель") }}
+        <small class="text-muted">Укажите, какие специалисты нужны</small>
+    </div>
+    {{ form.submit(class="btn btn-success") }}
+</form>
+{% endblock %}

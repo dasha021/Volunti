@@ -1,0 +1,273 @@
+/* ========== СВЕТЛАЯ ТЕМА (по умолчанию) ========== */
+:root {
+  --primary: #4e73df;
+  --primary-hover: #2e59d9;
+  --success: #1cc88a;
+  --danger: #e74a3b;
+  --warning: #f6c23e;
+  --info: #36b9cc;
+  --light-bg: #f8f9fc;
+  --card-bg: #ffffff;
+  --text-muted: #858796;
+  --border-radius: 0.5rem;
+  --box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+  --box-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* ========== ТЁМНАЯ ТЕМА ========== */
+[data-bs-theme="dark"] {
+  --primary: #4e73df;
+  --primary-hover: #6e8de7;
+  --success: #1cc88a;
+  --danger: #e74a3b;
+  --warning: #f6c23e;
+  --info: #36b9cc;
+  --light-bg: #1e1e2d;
+  --card-bg: #2b2b3d;
+  --text-muted: #adb5bd;
+  --box-shadow: 0 0.15rem 1.75rem 0 rgba(0, 0, 0, 0.4);
+  --box-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--light-bg);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #5a5c69;
+}
+
+[data-bs-theme="dark"] body {
+  color: #e1e1f0;
+}
+
+/* Навигация */
+.navbar {
+  background: linear-gradient(135deg, var(--primary) 0%, #2e59d9 100%) !important;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+[data-bs-theme="dark"] .navbar {
+  background: linear-gradient(135deg, #3a4e9f 0%, #2e59d9 100%) !important;
+}
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  color: white !important;
+}
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255,255,255,0.9);
+  transition: 0.2s;
+}
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Карточки */
+.card {
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--card-bg);
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 2rem rgba(0,0,0,0.12);
+}
+.card-header {
+  background-color: var(--primary);
+  color: white;
+  border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+  font-weight: 600;
+}
+
+/* Кнопки */
+.btn {
+  border-radius: 0.4rem;
+  font-weight: 500;
+  transition: 0.2s;
+}
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+.btn-success {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+.btn-outline-secondary {
+  border-color: #dee2e6;
+  color: #5a5c69;
+}
+.btn-outline-secondary:hover {
+  background-color: #eaecf4;
+}
+[data-bs-theme="dark"] .btn-outline-secondary {
+  border-color: #495057;
+  color: #e1e1f0;
+}
+[data-bs-theme="dark"] .btn-outline-secondary:hover {
+  background-color: #3a3a4c;
+}
+
+/* Бейджи */
+.badge {
+  padding: 0.4em 0.6em;
+  border-radius: 0.3rem;
+}
+
+/* Алерты */
+.alert {
+  border-radius: var(--border-radius);
+  border: none;
+}
+
+/* Таблицы */
+.table {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-sm);
+  overflow: hidden;
+}
+.table th {
+  border-top: none;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* Списки */
+.list-group-item {
+  border: none;
+  margin-bottom: 0.5rem;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--box-shadow-sm);
+  transition: 0.15s;
+  background-color: var(--card-bg);
+}
+.list-group-item:hover {
+  background-color: #f8f9fc;
+}
+[data-bs-theme="dark"] .list-group-item:hover {
+  background-color: #3a3a4c;
+}
+
+/* Формы */
+.form-control, .form-select {
+  border-radius: 0.4rem;
+  border: 1px solid #d1d3e2;
+  transition: border-color 0.2s;
+}
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+/* Профиль */
+.profile-avatar {
+  font-size: 3rem;
+  color: var(--primary);
+}
+.profile-actions .btn {
+  margin: 0.25rem;
+}
+
+/* Главная */
+.task-card {
+  border-left: 4px solid var(--primary);
+}
+
+/* Чат */
+.chat-container {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: 70vh;
+}
+.chat-header {
+  background: var(--primary);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  font-weight: 600;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--light-bg);
+}
+.chat-bubble {
+  display: flex;
+  margin-bottom: 0.8rem;
+  align-items: flex-end;
+}
+.chat-bubble.sent {
+  justify-content: flex-end;
+}
+.chat-bubble.received {
+  justify-content: flex-start;
+}
+.chat-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.chat-bubble.sent .chat-avatar {
+  order: 2;
+  margin-left: 0.4rem;
+  background: #4e73df;
+}
+.chat-bubble.received .chat-avatar {
+  margin-right: 0.4rem;
+  background: #1cc88a;
+}
+.message-wrapper {
+  max-width: 70%;
+}
+.chat-content {
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  line-height: 1.4;
+}
+.chat-bubble.sent .chat-content {
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 0.2rem;
+}
+.chat-bubble.received .chat-content {
+  background: var(--card-bg);
+  border: 1px solid #dee2e6;
+  border-bottom-left-radius: 0.2rem;
+}
+.chat-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  text-align: right;
+}
+.chat-input-area {
+  background: var(--card-bg);
+  border-top: 1px solid #dee2e6;
+  padding: 0.75rem;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
