@@ -631,8 +631,8 @@ def seed_badges():
         db.session.add_all(badges)
         db.session.commit()
 
-if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
-        seed_badges()
+if __name__ == "__main__":
     app.run(debug=True)
+else:
+    # Используем Gunicorn для запуска на сервере
+    gunicorn_app = app
